@@ -9,7 +9,10 @@ Usage:
 
 import argparse
 import asyncio
-from google.adk.runners import InMemoryRunner
+from google.adk.artifacts.in_memory_artifact_service import InMemoryArtifactService
+from google.adk.memory.in_memory_memory_service import InMemoryMemoryService
+from google.adk.runners import Runner
+from google.adk.sessions.in_memory_session_service import InMemorySessionService
 from google.genai import types as genai_types
 from rich.console import Console
 from rich.prompt import Prompt
@@ -72,7 +75,14 @@ def main():
 
     args = parser.parse_args()
     agent = create_agent()
-    runner = InMemoryRunner(agent=agent)
+    runner = Runner(
+        agent=agent,
+        app_name="workspace_assistant",
+        artifact_service=InMemoryArtifactService(),
+        session_service=InMemorySessionService(),
+        memory_service=InMemoryMemoryService(),
+        auto_create_session=True,
+    )
 
     if args.interactive:
         interactive_mode(runner)
